@@ -11,3 +11,5 @@ Små, men realistiske projekter, som Coolify bygger fra git i del A. Til testen 
 Hvert projekt har en `appcloud-scenario.json`, som driveren læser (`python3 -m appcloud_driver scenario …`).
 
 Der er ingen rigtige hemmeligheder. De falske værdier peger på `.invalid`-domæner og har ikke formatet af rigtige nøgler (ingen JWT og ingen `sk_`/`pk_`-præfikser).
+
+Repositoriet bruges kun til test af AppCloud-prototypen. Rollback-testen kræver to commits; dette er det andet.
