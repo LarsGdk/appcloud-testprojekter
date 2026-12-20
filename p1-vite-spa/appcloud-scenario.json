@@ -1,0 +1,33 @@
+{
+  "name": "p1-vite-spa",
+  "kind": "vite",
+  "project": "appcloud-proto",
+  "environment": "production",
+  "domain": "${P1_HOST}",
+  "health_path": "/health.json",
+  "application": {
+    "build_pack": "nixpacks",
+    "base_directory": "/p1-vite-spa",
+    "is_static": true,
+    "is_spa": true,
+    "publish_directory": "/dist",
+    "ports_exposes": "80",
+    "install_command": "npm ci",
+    "build_command": "npm run build",
+    "health_check_enabled": true,
+    "health_check_path": "/health.json",
+    "limits_memory": "256m",
+    "limits_cpus": "1"
+  },
+  "env": [
+    {"key": "VITE_SUPABASE_URL", "value": "https://appcloud-fake-project.supabase.invalid", "buildtime": true, "runtime": false},
+    {"key": "VITE_SUPABASE_ANON_KEY", "value": "appcloud-fake-anon-key-not-a-real-key", "buildtime": true, "runtime": false}
+  ],
+  "markers": [
+    {"key": "VITE_APPCLOUD_MARKER", "kind": "build", "buildtime": true, "runtime": true},
+    {"key": "VITE_APPCLOUD_RUNTIME_ONLY", "kind": "rtonly", "buildtime": false, "runtime": true}
+  ],
+  "checks": {
+    "bundle": {"present_markers": ["VITE_APPCLOUD_MARKER"], "absent_markers": ["VITE_APPCLOUD_RUNTIME_ONLY"]}
+  }
+}

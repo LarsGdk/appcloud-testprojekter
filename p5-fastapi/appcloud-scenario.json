@@ -1,0 +1,21 @@
+{
+  "name": "p5-fastapi",
+  "kind": "python",
+  "project": "appcloud-proto",
+  "environment": "production",
+  "domain": "${P5_HOST}",
+  "health_path": "/health",
+  "application": {
+    "build_pack": "nixpacks",
+    "base_directory": "/p5-fastapi",
+    "ports_exposes": "8000",
+    "start_command": "uvicorn main:app --host 0.0.0.0 --port 8000",
+    "health_check_enabled": true,
+    "health_check_path": "/health",
+    "limits_memory": "256m",
+    "limits_cpus": "0.5"
+  },
+  "env": [
+    {"key": "APP_GREETING", "value": "Hej fra AppCloud (runtime-variabel)", "buildtime": false, "runtime": true}
+  ]
+}

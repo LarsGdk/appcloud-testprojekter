@@ -1,0 +1,28 @@
+{
+  "name": "p3-next-prisma",
+  "kind": "nextjs",
+  "project": "appcloud-proto",
+  "environment": "production",
+  "domain": "${P3_HOST}",
+  "health_path": "/api/health",
+  "application": {
+    "build_pack": "nixpacks",
+    "base_directory": "/p3-next-prisma",
+    "ports_exposes": "3000",
+    "install_command": "npm ci",
+    "build_command": "npm run build",
+    "start_command": "npm run start",
+    "health_check_enabled": true,
+    "health_check_path": "/api/health",
+    "limits_memory": "768m",
+    "limits_cpus": "1"
+  },
+  "database": {"type": "postgresql", "env_key": "DATABASE_URL", "buildtime": false},
+  "env": [
+    {"key": "NODE_OPTIONS", "value": "--max-old-space-size=1536", "buildtime": true, "runtime": false},
+    {"key": "NEXT_TELEMETRY_DISABLED", "value": "1", "buildtime": true, "runtime": true}
+  ],
+  "markers": [
+    {"key": "NEXT_PUBLIC_APPCLOUD_MARKER", "kind": "build", "buildtime": true, "runtime": true}
+  ]
+}
